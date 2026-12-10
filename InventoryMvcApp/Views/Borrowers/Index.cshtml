@@ -1,0 +1,35 @@
+@model IEnumerable<InventoryMvcApp.Models.Borrower>
+
+@{
+    ViewData["Title"] = "Borrowers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Borrowers</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Borrower</a>
+</div>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Full Name</th>
+            <th>ID Number</th>
+            <th class="text-center">Borrow Records</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.FullName</td>
+                <td><code>@b.IdNumber</code></td>
+                <td class="text-center">@b.BorrowRecords.Count</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

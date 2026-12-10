@@ -18,14 +18,14 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // One Category owns many Equipments.
+        // one category can have many equipment items
         modelBuilder.Entity<Equipment>()
             .HasOne(e => e.Category)
             .WithMany(c => c.Equipments)
             .HasForeignKey(e => e.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // A BorrowRecord links one Borrower to one Equipment.
+        // a borrow record connects one borrower and one equipment
         modelBuilder.Entity<BorrowRecord>()
             .HasOne(r => r.Borrower)
             .WithMany(b => b.BorrowRecords)
@@ -38,7 +38,7 @@ public class AppDbContext : DbContext
             .HasForeignKey(r => r.EquipmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Lab asset tags and student ID numbers must be unique.
+        // asset tags and ID numbers must be unique
         modelBuilder.Entity<Equipment>()
             .HasIndex(e => e.AssetTag)
             .IsUnique();

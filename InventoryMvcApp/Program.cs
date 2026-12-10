@@ -6,14 +6,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// EF Core with a local SQLite database file.
+// use the local SQLite database file
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
         ?? "Data Source=InventoryMvcApp.db"));
 
 var app = builder.Build();
 
-// The database is created from EF Core migrations and starts with zero records.
+// create the database from the migrations if it does not exist yet
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

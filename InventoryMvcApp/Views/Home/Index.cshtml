@@ -1,8 +1,55 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-4 mb-4 bg-light rounded-3 border">
+    <h1 class="h3 mb-2">Campus Equipment Inventory &amp; Borrowing System</h1>
+    <p class="text-muted mb-0">
+        ASP.NET Core MVC + Entity Framework Core (SQLite) laboratory application for
+        categories, equipment stock, borrowers, and borrowing records.
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small mb-1">Categories</h6>
+                <p class="display-6 mb-0">@ViewBag.CategoryCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small mb-1">Equipment Items</h6>
+                <p class="display-6 mb-0">@ViewBag.EquipmentCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small mb-1">Borrowers</h6>
+                <p class="display-6 mb-0">@ViewBag.BorrowerCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small mb-1">Active Loans</h6>
+                <p class="display-6 mb-0">@ViewBag.ActiveLoans</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header fw-semibold">Quick Links</div>
+    <div class="card-body d-flex flex-wrap gap-2">
+        <a asp-controller="Equipments" asp-action="Index" class="btn btn-outline-primary">Inventory &amp; Search</a>
+        <a asp-controller="BorrowRecords" asp-action="Create" class="btn btn-outline-success">Borrow Equipment</a>
+        <a asp-controller="BorrowRecords" asp-action="Index" class="btn btn-outline-secondary">Borrow Records</a>
+    </div>
 </div>
