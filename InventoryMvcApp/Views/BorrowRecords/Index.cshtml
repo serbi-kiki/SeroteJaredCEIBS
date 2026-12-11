@@ -1,0 +1,69 @@
+@model IEnumerable<InventoryMvcApp.Models.BorrowRecord>
+
+@{
+    ViewData["Title"] = "Borrow Records";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Borrow Records</h1>
+    <a asp-action="Create" class="btn btn-primary">Borrow Equipment</a>
+</div>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th class="text-center">Record</th>
+            <th>Borrower</th>
+            <th>Equipment</th>
+            <th class="text-center">Qty</th>
+            <th>Borrow Date</th>
+            <th class="text-center">Status</th>
+            <th class="text-end">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">No borrowing records yet.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td class="text-center">@r.Id</td>
+                    <td>@r.Borrower?.FullName</td>
+                    <td>
+                        <code>@r.Equipment?.AssetTag</code>
+                        @r.Equipment?.ItemName
+                    </td>
+                    <td class="text-center">@r.Quantity</td>
+                    <td>@r.BorrowDate.ToString("MMM dd, yyyy")</td>
+                    <td class="text-center">
+                        <span class="badge @(r.IsReturned ? "bg-success" : "bg-warning text-dark")">
+                            @(r.IsReturned ? "Returned" : "Borrowed")
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        @if (!r.IsReturned)
+                        {
+                            <form asp-action="Return" asp-route-id="@r.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Return Item</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Completed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<div class="alert alert-info mb-0">
+    Returning an item restores its quantity back to the equipment's available stock.
+</div>

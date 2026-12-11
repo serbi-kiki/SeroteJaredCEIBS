@@ -1,0 +1,91 @@
+@model IEnumerable<InventoryMvcApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipment Inventory";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Equipment Inventory</h1>
+    <a asp-action="Create" class="btn btn-primary">Add New Equipment</a>
+</div>
+
+<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold">Search Item Name or Asset Tag</label>
+            <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                   class="form-control" placeholder="e.g., LAB-PC-001, Projector..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filter by Category</label>
+            <select name="categoryId" asp-items="ViewBag.Categories" class="form-select">
+                <option value="">-- All Categories --</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted small">
+    Showing <strong>@Model.Count()</strong> item(s)
+    @if (!string.IsNullOrWhiteSpace(ViewBag.CurrentSearch as string))
+    {
+        <span>matching &ldquo;<strong>@ViewBag.CurrentSearch</strong>&rdquo;</span>
+    }
+    &mdash; search and filtering run on the server.
+</p>
+
+<table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Asset Tag</th>
+            <th>Item</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th class="text-end">Unit Cost</th>
+            <th class="text-center">Stock</th>
+            <th class="text-center">Status</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="8" class="text-center text-muted">No equipment matched your search.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                var stockBadge = item.AvailableStock == 0
+                    ? "bg-danger"
+                    : item.AvailableStock < item.TotalQuantity ? "bg-warning text-dark" : "bg-success";
+                var statusBadge = item.IsOperational ? "bg-success" : "bg-secondary";
+
+                <tr>
+                    <td><code>@item.AssetTag</code></td>
+                    <td>@item.ItemName</td>
+                    <td>@item.Brand</td>
+                    <td>@item.Category?.Name</td>
+                    <td class="text-end">&#8369;@item.UnitCost.ToString("N2")</td>
+                    <td class="text-center">
+                        <span class="badge @stockBadge">@item.AvailableStock / @item.TotalQuantity</span>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge @statusBadge">@(item.IsOperational ? "Operational" : "Under Repair")</span>
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
